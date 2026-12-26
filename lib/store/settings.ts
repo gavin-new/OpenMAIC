@@ -301,7 +301,7 @@ export const useSettingsStore = create<SettingsState>()(
       ttsSpeed: 1.0,
       // 留空后在录音时解析界面语言，避免初次加载或后续切换语言时固定为中文。
       asrLanguage: '',
-      reviewOutlineEnabled: false,
+      reviewOutlineEnabled: true, // local: default to outline review before generating
       autoConfirmRecommendedAnswer: true,
 
       // Playback controls

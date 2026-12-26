@@ -11,3 +11,9 @@
 # `exec /usr/local/bin/docker-entrypoint.sh: no such file or directory` —
 # a message that points at the script rather than at the interpreter.
 *.sh text eol=lf
+
+# Windows launchers need CRLF: cmd.exe misparses LF-only batch files, and the
+# launch scripts were written ASCII+CRLF on purpose (see start-openmaic.cmd).
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+openmaic.ico binary

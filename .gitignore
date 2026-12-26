@@ -35,7 +35,6 @@ CLAUDE.local.md
 /dist
 
 /public/vendor/standalone-player
-/lib/document/local-parser/dist
 
 # misc
 .DS_Store
@@ -108,3 +107,13 @@ render-service/.owner-bound-parent-*/
 
 # Local forced-child eval results
 eval/orchestration/results-child-failure/
+
+# --- local deployment artifacts (added 2026-12-26)
+/pgdata
+/backups
+/reports
+/.launcher.log
+/.build.log
+/.dev.log
+/public/records/
+.pnpm-install.log

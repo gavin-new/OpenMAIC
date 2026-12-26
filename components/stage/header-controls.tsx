@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import {
   Archive,
+  BookOpenCheck,
   ChevronDown,
   Copy,
   Download,
@@ -805,6 +806,25 @@ export function HeaderControls({
       )}
 
       {workbenchControls ? null : exportMenu}
+
+      {showCourseActions && stage?.id ? (
+        <a
+          href={`/records/${encodeURIComponent(stage.id)}`}
+          target="_blank"
+          rel="noreferrer"
+          title="学习记录：总结、测验作答、提交终稿与逐节重听"
+          aria-label="学习记录"
+          className={cn(
+            'shrink-0 inline-flex items-center gap-1.5 rounded-full transition-all',
+            'text-gray-400 dark:text-gray-500 hover:bg-white dark:hover:bg-gray-700',
+            'hover:text-gray-800 dark:hover:text-gray-200 hover:shadow-sm',
+            compact ? 'px-2 py-1.5' : 'px-2.5 py-2',
+          )}
+        >
+          <BookOpenCheck className="size-4" aria-hidden="true" />
+          <span className="hidden sm:inline whitespace-nowrap">学习记录</span>
+        </a>
+      ) : null}
 
       <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
       {videoExportEnabled && (
