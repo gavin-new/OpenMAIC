@@ -27,7 +27,10 @@ try {
 
 if (-not $pgUp) {
     Log '[1/3] starting PostgreSQL ...'
-    & "$PgBin\pg_ctl.exe" -D $PgData -l "$PgData\pg.log" -o "-p 5432" -w start *> $null
+    # 用 Start-Process 而非 & 调用：pg_ctl 拉起的 postgres 会继承 & 的重定向句柄且永不关闭，
+    # 导致 PowerShell 误以为命令未结束而永久等待（冷启动卡 [1/3] 的根因）。-Wait 只等 pg_ctl 自身退出。
+    $pgArgs = @('-D', $PgData, '-l', "$PgData\pg.log", '-o', '-p 5432', '-w', 'start')
+    Start-Process -FilePath "$PgBin\pg_ctl.exe" -ArgumentList $pgArgs -WindowStyle Hidden -Wait | Out-Null
     for ($i = 0; $i -lt 30; $i++) {
         & "$PgBin\pg_isready.exe" -h 127.0.0.1 -p 5432 *> $null
         if ($LASTEXITCODE -eq 0) { $pgUp = $true; break }
